@@ -11,6 +11,16 @@ import sys
 import io
 import time
 
+# Importar módulo de sonido según el sistema operativo
+try:
+    if sys.platform == 'win32':
+        import winsound
+    else:
+        # Para Linux/Mac, intentar importar os para usar beep del sistema
+        import os
+except ImportError:
+    pass
+
 # Configurar UTF-8 para la salida en Windows
 if sys.platform == 'win32':
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
@@ -18,6 +28,42 @@ if sys.platform == 'win32':
 
 # Cache global para los resultados (evita múltiples peticiones)
 _cache_resultados = None
+
+def reproducir_sonido_notificacion(tipo='premio'):
+    """
+    Reproduce un sonido de notificación
+
+    Args:
+        tipo: Tipo de notificación ('premio', 'error', 'info')
+    """
+    try:
+        if sys.platform == 'win32':
+            # Sonidos en Windows usando winsound
+            if tipo == 'premio':
+                # Secuencia de tonos alegre para premio
+                winsound.Beep(1000, 200)  # Do
+                winsound.Beep(1200, 200)  # Re
+                winsound.Beep(1400, 200)  # Mi
+                winsound.Beep(1600, 300)  # Fa (más largo)
+            elif tipo == 'error':
+                # Tono bajo para error
+                winsound.Beep(400, 500)
+            else:
+                # Tono simple para info
+                winsound.Beep(800, 200)
+        else:
+            # En Linux/Mac, usar el beep del sistema
+            if tipo == 'premio':
+                # Múltiples beeps para premio
+                for _ in range(3):
+                    print('\a', end='', flush=True)
+                    time.sleep(0.2)
+            else:
+                # Un solo beep
+                print('\a', end='', flush=True)
+    except Exception:
+        # Si falla el sonido, continuar sin él
+        pass
 
 def obtener_resultados_completos():
     """
@@ -165,19 +211,21 @@ def comprobar_multiples_numeros(numeros, año=2025):
             print(f"  • {r['numero']} - {premio_fmt} €")
     print("="*60 + "\n")
 
-def monitorear_numeros(numeros, intervalo=60):
+def monitorear_numeros(numeros, intervalo=60, sonido=True):
     """
     Monitorea números automáticamente cada cierto intervalo de tiempo
 
     Args:
         numeros: Lista de números a monitorear
         intervalo: Segundos entre cada comprobación (por defecto 60)
+        sonido: Activar notificaciones sonoras (por defecto True)
     """
     print("\n" + "="*60)
     print("🔄 MODO MONITOREO AUTOMÁTICO")
     print("="*60)
     print(f"📋 Números a monitorear: {', '.join([str(n).zfill(5) for n in numeros])}")
     print(f"⏱️  Intervalo: cada {intervalo} segundos")
+    print(f"🔊 Sonido: {'Activado' if sonido else 'Desactivado'}")
     print(f"ℹ️  Presiona Ctrl+C para detener el monitoreo")
     print("="*60)
     print("\n⚡ Iniciando monitoreo... Por favor espera.\n")
@@ -216,6 +264,11 @@ def monitorear_numeros(numeros, intervalo=60):
                 if premio > 0 and numero_formateado not in numeros_premiados_encontrados:
                     # ¡Número premiado encontrado!
                     numeros_premiados_encontrados.add(numero_formateado)
+
+                    # Reproducir sonido de notificación si está activado
+                    if sonido:
+                        reproducir_sonido_notificacion('premio')
+
                     print(f"\n{'='*60}")
                     print(f"🎉 ¡¡¡PREMIO ENCONTRADO!!!")
                     print(f"{'='*60}")
@@ -294,10 +347,16 @@ if __name__ == "__main__":
                 numeros = [n.strip() for n in numeros_input.split(",")]
                 intervalo_input = input("Intervalo en segundos (por defecto 60): ").strip()
                 intervalo = int(intervalo_input) if intervalo_input else 60
-                monitorear_numeros(numeros, intervalo)
+
+                sonido_input = input("¿Activar notificaciones sonoras? (S/n): ").strip().lower()
+                sonido = sonido_input != 'n'
+
+                monitorear_numeros(numeros, intervalo, sonido)
             except ValueError:
                 print("❌ Intervalo no válido, usando 60 segundos por defecto")
-                monitorear_numeros(numeros, 60)
+                sonido_input = input("¿Activar notificaciones sonoras? (S/n): ").strip().lower()
+                sonido = sonido_input != 'n'
+                monitorear_numeros(numeros, 60, sonido)
             except Exception as e:
                 print(f"❌ Error: {e}")
         else:

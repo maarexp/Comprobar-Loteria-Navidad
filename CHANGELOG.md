@@ -5,6 +5,26 @@ Todos los cambios notables en este proyecto serán documentados en este archivo.
 El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/),
 y este proyecto se adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 
+## [1.1.0] - 2025-12-22
+
+### Añadido
+- **Notificaciones sonoras** cuando se encuentra un premio en modo monitoreo
+- Función `reproducir_sonido_notificacion()` con soporte multiplataforma
+- Opción para activar/desactivar sonido en modo monitoreo
+- Secuencia de tonos alegre en Windows cuando se encuentra un premio
+- Soporte para beep del sistema en Linux/Mac
+
+### Características
+- ✅ Sonido configurable (activar/desactivar)
+- ✅ Diferentes tonos según el tipo de notificación (premio, error, info)
+- ✅ Funciona sin dependencias externas (usa winsound en Windows)
+- ✅ Indicador visual en modo monitoreo del estado del sonido
+
+### Documentación
+- Actualizado README.md con información de notificaciones sonoras
+- Actualizado ejemplo de modo monitoreo
+- Marcado roadmap de notificaciones sonoras como completado
+
 ## [1.0.0] - 2025-12-22
 
 ### Añadido

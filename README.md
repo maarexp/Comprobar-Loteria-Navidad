@@ -7,6 +7,7 @@ Script en Python para comprobar números de la Lotería de Navidad española en 
 - ✅ Comprobación individual de números
 - ✅ Comprobación múltiple de varios números
 - ✅ **Modo monitoreo automático** - Comprueba tus números cada minuto durante el sorteo
+- ✅ **Notificaciones sonoras** - Alerta con sonido cuando encuentra un premio
 - ✅ Alertas destacadas cuando encuentra premios
 - ✅ Caché inteligente para reducir peticiones a la API
 - ✅ Soporte completo para emojis en Windows
@@ -65,11 +66,13 @@ Introduce los números separados por comas: 12345, 67890, 00048
 Opción (1/2/3): 3
 Introduce los números a monitorear (separados por comas): 12345, 67890
 Intervalo en segundos (por defecto 60): 60
+¿Activar notificaciones sonoras? (S/n): S
 ```
 
 El modo monitoreo:
 - Comprueba automáticamente tus números cada X segundos
 - Te alerta cuando encuentra un premio nuevo
+- **Notificaciones sonoras** cuando encuentra un premio (opcional)
 - Evita notificaciones duplicadas
 - Muestra timestamp de cada comprobación
 - Se detiene con `Ctrl+C`
@@ -95,6 +98,7 @@ Número comprobado: 00048
 ============================================================
 📋 Números a monitorear: 12345, 67890
 ⏱️  Intervalo: cada 60 segundos
+🔊 Sonido: Activado
 ℹ️  Presiona Ctrl+C para detener el monitoreo
 ============================================================
 
@@ -151,7 +155,7 @@ python LoteriaNavidad.py
 
 ## Roadmap
 
-- [ ] Notificaciones sonoras cuando se encuentra un premio
+- [x] Notificaciones sonoras cuando se encuentra un premio ✅
 - [ ] Soporte para otros sorteos (El Niño, etc.)
 - [ ] Interfaz gráfica (GUI)
 - [ ] Aplicación web
