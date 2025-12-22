@@ -5,6 +5,39 @@ Todos los cambios notables en este proyecto serán documentados en este archivo.
 El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/),
 y este proyecto se adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 
+## [1.2.0] - 2025-12-22
+
+### Añadido
+- **Interfaz Gráfica (GUI)** completa con Tkinter
+- Archivo `LoteriaNavidad_GUI.py` con aplicación de escritorio
+- Lanzador `Lanzar_GUI.bat` para Windows
+- Sistema de pestañas para organizar los tres modos de operación
+- Threading para evitar bloqueo de la interfaz durante operaciones
+- Diseño moderno con colores navideños
+- Área de texto scrolleable para mostrar resultados
+- Barra de estado con información en tiempo real
+- Botones de control para iniciar/detener monitoreo
+
+### Características GUI
+- ✅ Pestaña "Comprobar Uno" - Comprobación individual con resultados en tiempo real
+- ✅ Pestaña "Comprobar Varios" - Comprobación múltiple con resumen
+- ✅ Pestaña "Monitoreo Automático" - Modo de monitoreo con controles interactivos
+- ✅ Configuración de intervalo y sonido desde la interfaz
+- ✅ Operaciones no bloqueantes usando threading
+- ✅ Captura de salida del script original para mostrar en GUI
+
+### Mejoras de UX
+- Validación de entrada con mensajes de error claros
+- Tecla Enter para ejecutar comprobaciones rápidas
+- Estados visuales de botones (activado/desactivado)
+- Actualización automática de resultados
+- Scroll automático al final de los resultados
+
+### Documentación
+- Actualizado README.md con instrucciones de uso de la GUI
+- Añadida sección de GUI en estructura del proyecto
+- Marcado roadmap de GUI como completado
+
 ## [1.1.0] - 2025-12-22
 
 ### Añadido

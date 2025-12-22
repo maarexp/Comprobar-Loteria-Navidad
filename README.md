@@ -4,6 +4,7 @@ Script en Python para comprobar números de la Lotería de Navidad española en 
 
 ## Características
 
+- ✅ **Interfaz Gráfica (GUI)** - Aplicación de escritorio moderna y fácil de usar
 - ✅ Comprobación individual de números
 - ✅ Comprobación múltiple de varios números
 - ✅ **Modo monitoreo automático** - Comprueba tus números cada minuto durante el sorteo
@@ -11,7 +12,7 @@ Script en Python para comprobar números de la Lotería de Navidad española en 
 - ✅ Alertas destacadas cuando encuentra premios
 - ✅ Caché inteligente para reducir peticiones a la API
 - ✅ Soporte completo para emojis en Windows
-- ✅ Interfaz de línea de comandos intuitiva
+- ✅ Interfaz de línea de comandos (CLI) también disponible
 
 ## Requisitos
 
@@ -33,15 +34,34 @@ pip install -r requirements.txt
 
 ## Uso
 
-### Ejecución básica
+### 🖥️ Interfaz Gráfica (GUI) - **¡NUEVO!**
+
+La forma más fácil de usar el comprobador es con la interfaz gráfica:
+
+```bash
+python LoteriaNavidad_GUI.py
+```
+
+O en Windows, simplemente haz doble clic en `Lanzar_GUI.bat`
+
+La GUI incluye:
+- ✅ **Pestañas intuitivas** para cada modo de comprobación
+- ✅ **Diseño moderno** con colores navideños
+- ✅ **Threading** - La interfaz no se bloquea durante las comprobaciones
+- ✅ **Monitoreo en tiempo real** con actualización automática
+- ✅ **Control de sonido** activable desde la interfaz
+
+### 💻 Línea de Comandos (CLI)
+
+También puedes usar la versión de línea de comandos:
 
 ```bash
 python LoteriaNavidad.py
 ```
 
-### Opciones disponibles
+### Opciones disponibles (CLI)
 
-El script presenta un menú con 3 opciones:
+El script CLI presenta un menú con 3 opciones:
 
 #### 1. Comprobar un número una vez
 Verifica un número específico y muestra si está premiado.
@@ -121,13 +141,15 @@ Este proyecto utiliza la API pública de Pablo Clemente Pérez para obtener los 
 
 ```
 Comprobar-Loteria-Navidad/
-├── LoteriaNavidad.py      # Script principal
-├── README.md              # Este archivo
-├── requirements.txt       # Dependencias
-├── LICENSE               # Licencia MIT
-├── CONTRIBUTING.md       # Guía para contribuir
-├── CODEOWNERS           # Propietarios del código
-└── .gitignore           # Archivos a ignorar
+├── LoteriaNavidad.py       # Script principal (CLI)
+├── LoteriaNavidad_GUI.py   # Interfaz gráfica
+├── Lanzar_GUI.bat          # Lanzador para Windows
+├── README.md               # Este archivo
+├── requirements.txt        # Dependencias
+├── LICENSE                 # Licencia MIT
+├── CONTRIBUTING.md         # Guía para contribuir
+├── CODEOWNERS              # Propietarios del código
+└── .gitignore              # Archivos a ignorar
 ```
 
 ## Contribuir
@@ -156,8 +178,8 @@ python LoteriaNavidad.py
 ## Roadmap
 
 - [x] Notificaciones sonoras cuando se encuentra un premio ✅
+- [x] Interfaz gráfica (GUI) ✅
 - [ ] Soporte para otros sorteos (El Niño, etc.)
-- [ ] Interfaz gráfica (GUI)
 - [ ] Aplicación web
 - [ ] Notificaciones por email/Telegram
 
