@@ -1,0 +1,20 @@
+# CODEOWNERS file for Lotería de Navidad
+# This file defines who is responsible for code reviews in this repository.
+# More info: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# Default owner for everything in the repo
+* @maarexp
+
+# Python scripts
+*.py @maarexp
+
+# Documentation
+*.md @maarexp
+LICENSE @maarexp
+
+# Configuration files
+requirements.txt @maarexp
+.gitignore @maarexp
+
+# GitHub specific files
+/.github/ @maarexp

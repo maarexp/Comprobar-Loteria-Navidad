@@ -1,0 +1,179 @@
+# Lotería de Navidad - Comprobador Automático
+
+Script en Python para comprobar números de la Lotería de Navidad española en tiempo real usando la API pública de resultados.
+
+## Características
+
+- ✅ Comprobación individual de números
+- ✅ Comprobación múltiple de varios números
+- ✅ **Modo monitoreo automático** - Comprueba tus números cada minuto durante el sorteo
+- ✅ Alertas destacadas cuando encuentra premios
+- ✅ Caché inteligente para reducir peticiones a la API
+- ✅ Soporte completo para emojis en Windows
+- ✅ Interfaz de línea de comandos intuitiva
+
+## Requisitos
+
+- Python 3.7 o superior
+- Conexión a Internet
+
+## Instalación
+
+1. Clona este repositorio:
+```bash
+git clone https://github.com/maarexp/Comprobar-Loteria-Navidad.git
+cd Comprobar-Loteria-Navidad
+```
+
+2. Instala las dependencias:
+```bash
+pip install -r requirements.txt
+```
+
+## Uso
+
+### Ejecución básica
+
+```bash
+python LoteriaNavidad.py
+```
+
+### Opciones disponibles
+
+El script presenta un menú con 3 opciones:
+
+#### 1. Comprobar un número una vez
+Verifica un número específico y muestra si está premiado.
+
+```
+Opción (1/2/3): 1
+Introduce el número a comprobar (5 dígitos): 12345
+```
+
+#### 2. Comprobar múltiples números una vez
+Verifica varios números simultáneamente y muestra un resumen.
+
+```
+Opción (1/2/3): 2
+Introduce los números separados por comas: 12345, 67890, 00048
+```
+
+#### 3. Monitorear números automáticamente
+**¡La característica estrella!** Monitorea tus números en tiempo real durante el sorteo.
+
+```
+Opción (1/2/3): 3
+Introduce los números a monitorear (separados por comas): 12345, 67890
+Intervalo en segundos (por defecto 60): 60
+```
+
+El modo monitoreo:
+- Comprueba automáticamente tus números cada X segundos
+- Te alerta cuando encuentra un premio nuevo
+- Evita notificaciones duplicadas
+- Muestra timestamp de cada comprobación
+- Se detiene con `Ctrl+C`
+
+## Ejemplo de salida
+
+### Número premiado
+```
+============================================================
+🎄 RESULTADO SORTEO DE NAVIDAD
+============================================================
+Número comprobado: 00048
+------------------------------------------------------------
+✅ ¡NÚMERO PREMIADO!
+
+💰 Premio: 1.000 € por décimo
+============================================================
+```
+
+### Modo monitoreo
+```
+🔄 MODO MONITOREO AUTOMÁTICO
+============================================================
+📋 Números a monitorear: 12345, 67890
+⏱️  Intervalo: cada 60 segundos
+ℹ️  Presiona Ctrl+C para detener el monitoreo
+============================================================
+
+🔍 Comprobación #1 - 2025-12-22 09:00:00
+------------------------------------------------------------
+○ 12345: Sin premio (aún)
+○ 67890: Sin premio (aún)
+
+⏳ Esperando 60 segundos para la próxima comprobación...
+```
+
+## API utilizada
+
+Este proyecto utiliza la API pública de Pablo Clemente Pérez para obtener los resultados:
+- URL: `https://api-loteria.pabloclementeperez.com/output/LoteriaNavidad.json`
+- Formato: JSON
+- Actualización: En tiempo real durante el sorteo
+
+## Estructura del proyecto
+
+```
+Comprobar-Loteria-Navidad/
+├── LoteriaNavidad.py      # Script principal
+├── README.md              # Este archivo
+├── requirements.txt       # Dependencias
+├── LICENSE               # Licencia MIT
+├── CONTRIBUTING.md       # Guía para contribuir
+├── CODEOWNERS           # Propietarios del código
+└── .gitignore           # Archivos a ignorar
+```
+
+## Contribuir
+
+Las contribuciones son bienvenidas. Por favor, lee [CONTRIBUTING.md](CONTRIBUTING.md) para más detalles sobre el proceso de contribución.
+
+## Problemas conocidos
+
+- Los emojis pueden no mostrarse correctamente en algunas consolas antiguas de Windows (se incluye fix automático)
+- La API puede tener límites de tasa durante picos de tráfico el día del sorteo
+
+## Solución de problemas
+
+### Los emojis no se muestran correctamente
+El script incluye configuración automática de UTF-8 para Windows. Si persiste el problema, ejecuta:
+```bash
+chcp 65001
+python LoteriaNavidad.py
+```
+
+### Error de conexión a la API
+- Verifica tu conexión a Internet
+- La API puede estar temporalmente no disponible
+- Durante el sorteo, puede haber alta carga
+
+## Roadmap
+
+- [ ] Notificaciones sonoras cuando se encuentra un premio
+- [ ] Soporte para otros sorteos (El Niño, etc.)
+- [ ] Interfaz gráfica (GUI)
+- [ ] Aplicación web
+- [ ] Notificaciones por email/Telegram
+
+## Licencia
+
+Este proyecto está licenciado bajo la Licencia MIT - ver el archivo [LICENSE](LICENSE) para más detalles.
+
+## Agradecimientos
+
+- API de resultados: [Pablo Clemente Pérez](https://pabloclementeperez.wordpress.com/)
+- Inspiración: Comunidad de desarrolladores españoles
+
+## Autor
+
+Eduard Martinez - [@maarexp](https://github.com/maarexp)
+
+## Disclaimer
+
+Este proyecto es únicamente para fines educativos e informativos. Los resultados mostrados provienen de APIs públicas de terceros. Para resultados oficiales, consulta siempre la página oficial de [Loterías y Apuestas del Estado](https://www.loteriasyapuestas.es/).
+
+---
+
+⭐ Si te ha resultado útil, ¡dale una estrella al proyecto!

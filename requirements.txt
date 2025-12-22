@@ -1,0 +1,8 @@
+# Dependencias del proyecto Lotería de Navidad
+# Para instalar: pip install -r requirements.txt
+
+# HTTP requests
+requests>=2.31.0
+
+# Nota: Todas las demás librerías (json, datetime, sys, io, time)
+# son parte de la biblioteca estándar de Python y no requieren instalación
