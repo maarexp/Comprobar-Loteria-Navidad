@@ -2,6 +2,8 @@
 
 Script en Python para comprobar números de la Lotería de Navidad española en tiempo real usando la API pública de resultados.
 
+🎄 **Pruébalo online:** [comprueba-tu-decimo.vercel.app](https://comprueba-tu-decimo.vercel.app)
+
 ## Características
 
 - ✅ **Interfaz Gráfica (GUI)** - Aplicación de escritorio moderna y fácil de usar
@@ -132,7 +134,7 @@ Número comprobado: 00048
 
 ## 🌐 Aplicación web
 
-La carpeta `web/` contiene una versión web (Next.js) con los mismos tres modos, animaciones navideñas y avisos sonoros.
+La carpeta `web/` contiene una versión web (Next.js) con los mismos tres modos, animaciones navideñas y avisos sonoros. Está publicada en **https://comprueba-tu-decimo.vercel.app** y se despliega sola con cada push a `main`.
 
 ```bash
 cd web
