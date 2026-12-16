@@ -5,6 +5,19 @@ Todos los cambios notables en este proyecto serán documentados en este archivo.
 El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/),
 y este proyecto se adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 
+## [1.3.0] - 2026-12-16
+
+### Añadido
+- **Aplicación web** en `web/` (Next.js, lista para Vercel) con los mismos tres modos: comprobar un décimo, varios décimos y seguimiento en directo
+- Avisos en directo con campanas sintetizadas, notificación del sistema opcional y registro de comprobaciones
+- Animaciones navideñas: nieve, guirnalda de luces, décimo ilustrado con bombo y sello de premio, confeti y celebración a pantalla completa
+- Detección del año del sorteo: los resultados de un sorteo anterior se indican como tales y el modo en directo los ignora
+
+### Corregido
+- El script solo aceptaba datos con el sorteo en curso (`status == '1'`): con el sorteo terminado decía que aún no se había celebrado
+- Los importes de la API son por billete (10 décimos) y se mostraban como si fueran por décimo, multiplicados por 10
+- La caché de resultados no caducaba: el monitoreo de la GUI nunca descargaba datos nuevos (ahora caduca a los 30 s)
+
 ## [1.2.0] - 2025-12-22
 
 ### Añadido

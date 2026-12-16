@@ -130,6 +130,18 @@ Número comprobado: 00048
 ⏳ Esperando 60 segundos para la próxima comprobación...
 ```
 
+## 🌐 Aplicación web
+
+La carpeta `web/` contiene una versión web (Next.js) con los mismos tres modos, animaciones navideñas y avisos sonoros.
+
+```bash
+cd web
+npm install
+npm run dev        # http://localhost:3000
+```
+
+Para desplegarla en [Vercel](https://vercel.com/), importa el repositorio y en **Root Directory** indica `web`. No necesita variables de entorno.
+
 ## API utilizada
 
 Este proyecto utiliza la API pública de Pablo Clemente Pérez para obtener los resultados:
@@ -180,7 +192,7 @@ python LoteriaNavidad.py
 - [x] Notificaciones sonoras cuando se encuentra un premio ✅
 - [x] Interfaz gráfica (GUI) ✅
 - [ ] Soporte para otros sorteos (El Niño, etc.)
-- [ ] Aplicación web
+- [x] Aplicación web ✅
 - [ ] Notificaciones por email/Telegram
 
 ## Licencia

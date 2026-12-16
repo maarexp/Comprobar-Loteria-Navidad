@@ -28,6 +28,12 @@ if sys.platform == 'win32':
 
 # Cache global para los resultados (evita múltiples peticiones)
 _cache_resultados = None
+_cache_instante = 0.0
+CACHE_SEGUNDOS = 30  # tras este tiempo se vuelve a descargar (resultados en directo)
+
+# Estados de la API: 0 = no ha comenzado, 1 = en curso, 2 = terminado (lista provisional),
+# 3 = terminado (hay lista oficial en PDF), 4 = terminado (lista basada en la oficial)
+ESTADOS_CON_DATOS = {'1', '2', '3', '4'}
 
 def reproducir_sonido_notificacion(tipo='premio'):
     """
@@ -72,9 +78,9 @@ def obtener_resultados_completos():
     Returns:
         Diccionario con todos los números premiados o None si hay error
     """
-    global _cache_resultados
+    global _cache_resultados, _cache_instante
 
-    if _cache_resultados is not None:
+    if _cache_resultados is not None and time.time() - _cache_instante < CACHE_SEGUNDOS:
         return _cache_resultados
 
     # URL de la API de Pablo Clemente Pérez
@@ -92,13 +98,17 @@ def obtener_resultados_completos():
 
         data = response.json()
 
-        # Verificar que el sorteo esté disponible
-        if data.get('status') != '1':
+        # Verificar que el sorteo esté disponible (en curso o terminado)
+        if str(data.get('status')) not in ESTADOS_CON_DATOS:
             print("ℹ️  El sorteo aún no se ha celebrado o no hay datos disponibles")
             return None
 
-        _cache_resultados = data
-        return data
+        # La API da el premio por billete (10 décimos): se convierte a euros por décimo
+        premios = {k: int(v) // 10 for k, v in data.items() if k.isdigit()}
+
+        _cache_resultados = premios
+        _cache_instante = time.time()
+        return premios
 
     except requests.exceptions.RequestException as e:
         print(f"❌ Error al conectar con la API: {e}")
