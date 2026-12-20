@@ -2,7 +2,7 @@
  * Acceso (solo servidor) a la API pública de resultados de Pablo Clemente Pérez.
  * Se cachea en memoria unos segundos para no saturar la fuente.
  */
-import type { EstadoSorteo } from "./loteria";
+import { leerAnioFuente, type EstadoSorteo } from "./loteria";
 
 const URL_FUENTE = "https://api-loteria.pabloclementeperez.com/output/LoteriaNavidad.json";
 const VIDA_CACHE_MS = 20_000;
@@ -11,6 +11,7 @@ const TRAMO_MS = 30_000;
 
 export interface DatosFuente {
   estado: EstadoSorteo | null;
+  anio: number | null;
   /** número de 5 cifras → euros por décimo */
   premios: Map<string, number>;
   ultimaModificacion: Date | null;
@@ -50,8 +51,10 @@ async function descargar(): Promise<DatosFuente> {
 
   const json = (await respuesta.json()) as Record<string, unknown>;
 
-  const estadoNumero = Number(json.status);
-  const estado = [0, 1, 2, 3, 4].includes(estadoNumero) ? (estadoNumero as EstadoSorteo) : null;
+  const estadoNumero = typeof json.status === "string" && /^[0-4]$/.test(json.status)
+    ? Number(json.status)
+    : json.status;
+  const estado = typeof estadoNumero === "number" && [0, 1, 2, 3, 4].includes(estadoNumero) ? (estadoNumero as EstadoSorteo) : null;
 
   const premios = new Map<string, number>();
   for (const [clave, valor] of Object.entries(json)) {
@@ -67,6 +70,7 @@ async function descargar(): Promise<DatosFuente> {
 
   return {
     estado,
+    anio: leerAnioFuente(json.year),
     premios,
     ultimaModificacion: fecha && !Number.isNaN(fecha.getTime()) ? fecha : null,
   };

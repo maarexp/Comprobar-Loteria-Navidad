@@ -144,16 +144,12 @@ export function Monitoreo({
       const { sorteo, resultados } = await consultarResultados(lista);
       onSorteo(sorteo);
 
-      if (!sorteo.hayDatos) {
-        setEsperando(`El sorteo de ${sorteo.anioEnCurso} aún no ha comenzado. Seguimos atentos.`);
-        anotar("info", `Comprobación #${n}: el sorteo aún no ha comenzado.`);
-        return;
-      }
       if (!esDelAnioEnCurso(sorteo)) {
-        setEsperando(
-          `Esperando al sorteo de ${sorteo.anioEnCurso}. Hasta que empiece, la fuente solo tiene los resultados de ${sorteo.anio}, así que no los tenemos en cuenta.`,
-        );
-        anotar("info", `Comprobación #${n}: aún no hay resultados del sorteo de ${sorteo.anioEnCurso}.`);
+        const mensaje = sorteo.estado === 0
+          ? `El sorteo de ${sorteo.anioEnCurso} aún no ha comenzado.`
+          : `Todavía no hay resultados verificados de ${sorteo.anioEnCurso}.`;
+        setEsperando(`${mensaje} Seguimos atentos.`);
+        anotar("info", `Comprobación #${n}: ${mensaje}`);
         return;
       }
 

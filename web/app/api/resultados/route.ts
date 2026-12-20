@@ -2,8 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { obtenerDatos } from "@/logica/fuente";
 import {
   MAX_NUMEROS,
-  anioDeLosDatos,
-  anioEnMadrid,
+  evaluarResultados,
   normalizarNumero,
   separarEntrada,
   type InfoSorteo,
@@ -43,23 +42,17 @@ export async function GET(peticion: NextRequest) {
   try {
     const datos = await obtenerDatos();
     const ahora = new Date();
-    const hayDatos = datos.estado !== null && datos.estado >= 1;
-
     const sorteo: InfoSorteo = {
-      estado: datos.estado,
-      hayDatos,
-      anio: hayDatos ? anioDeLosDatos(datos.estado, datos.ultimaModificacion, ahora) : null,
-      anioEnCurso: anioEnMadrid(ahora),
+      ...evaluarResultados(datos.estado, datos.anio, ahora),
       actualizado: datos.ultimaModificacion?.toISOString() ?? null,
       consultado: ahora.toISOString(),
     };
 
     const cuerpo: RespuestaResultados = {
       sorteo,
-      resultados: numeros.map((numero) => ({
-        numero,
-        premio: hayDatos ? (datos.premios.get(numero) ?? 0) : 0,
-      })),
+      resultados: sorteo.hayDatos
+        ? numeros.map((numero) => ({ numero, premio: datos.premios.get(numero) ?? 0 }))
+        : [],
     };
 
     return NextResponse.json(cuerpo, {

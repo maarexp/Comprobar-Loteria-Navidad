@@ -78,19 +78,27 @@ export function anioEnMadrid(fecha: Date): number {
   );
 }
 
-/**
- * Año del sorteo al que pertenecen los datos. Si la fuente se modificó antes del
- * 22 de diciembre de ese año, los datos son del sorteo del año anterior.
- */
-export function anioDeLosDatos(
+/** Año explícito en el mismo payload que los premios; nunca se deduce de una cabecera HTTP. */
+export function leerAnioFuente(valor: unknown): number | null {
+  const texto = typeof valor === "number" || typeof valor === "string" ? String(valor) : "";
+  return /^20\d{2}$/.test(texto) ? Number(texto) : null;
+}
+
+export function evaluarResultados(
   estado: EstadoSorteo | null,
-  ultimaModificacion: Date | null,
+  anio: number | null,
   ahora: Date,
-): number {
-  if (estado === 1) return anioEnMadrid(ahora);
-  const referencia = ultimaModificacion ?? ahora;
-  const anio = referencia.getUTCFullYear();
-  return referencia >= inicioSorteo(anio) ? anio : anio - 1;
+): Pick<InfoSorteo, "estado" | "anio" | "anioEnCurso" | "hayDatos"> {
+  const anioEnCurso = anioEnMadrid(ahora);
+  if (ahora < inicioSorteo(anioEnCurso)) {
+    return { estado: 0, anio, anioEnCurso, hayDatos: false };
+  }
+  return {
+    estado,
+    anio,
+    anioEnCurso,
+    hayDatos: estado !== null && estado >= 1 && anio === anioEnCurso,
+  };
 }
 
 /** Los datos corresponden al sorteo de este año (lo que importa en directo) */
@@ -103,6 +111,9 @@ export function enDirecto(sorteo: InfoSorteo | null): boolean {
 }
 
 export function textoEstado(sorteo: InfoSorteo): string {
+  if (!sorteo.hayDatos && sorteo.estado !== 0) {
+    return `Pendiente · Resultados de ${sorteo.anioEnCurso} sin verificar`;
+  }
   switch (sorteo.estado) {
     case 0:
       return `El sorteo de ${sorteo.anioEnCurso} aún no ha comenzado`;

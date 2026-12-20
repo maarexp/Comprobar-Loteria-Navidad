@@ -39,10 +39,11 @@ export function ResultadoEspera({
       <div className="resultado__icono">
         <Clock aria-hidden="true" />
       </div>
-      <h3 className="resultado__titulo">Aún no hay resultados</h3>
+      <h3 className="resultado__titulo">Aún no se puede comprobar</h3>
       <p className="resultado__texto">
-        El sorteo de {sorteo.anioEnCurso} todavía no ha comenzado. Empieza el 22 de diciembre a las
-        9:00 y los premios irán apareciendo durante la mañana.
+        {sorteo.estado === 0
+          ? `El sorteo de ${sorteo.anioEnCurso} empieza el 22 de diciembre a las 9:00.`
+          : `Todavía no hay resultados verificados del sorteo de ${sorteo.anioEnCurso}. Vuelve a intentarlo más tarde.`}
       </p>
       <button type="button" className="boton boton--fantasma" onClick={onIrADirecto}>
         <Radio aria-hidden="true" /> Seguir el sorteo en directo
