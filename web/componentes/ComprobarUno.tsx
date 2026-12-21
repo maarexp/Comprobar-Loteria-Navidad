@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { LoaderCircle, Search } from "lucide-react";
-import { normalizarNumero, type InfoSorteo } from "@/logica/loteria";
+import { estadoNumero, normalizarNumero, type InfoSorteo } from "@/logica/loteria";
 import { consultarResultados, esperar, prefiereMenosMovimiento } from "@/logica/cliente";
 import { desbloquearAudio, sonarSinPremio } from "@/logica/sonido";
 import { Decimo, Ranuras, type EstadoDecimo } from "./Decimo";
@@ -64,7 +64,7 @@ export function ComprobarUno({ sorteo, sonido, onSorteo, onCelebrar, onIrADirect
       if (respuesta.sorteo.hayDatos) {
         if (premio > 0) {
           onCelebrar({ premios: [{ numero, premio }], anio: respuesta.sorteo.anio, origen: "uno" });
-        } else if (sonido) {
+        } else if (sonido && estadoNumero(respuesta.sorteo, premio) === "sin-premio") {
           sonarSinPremio();
         }
       }
@@ -75,12 +75,8 @@ export function ComprobarUno({ sorteo, sonido, onSorteo, onCelebrar, onIrADirect
     }
   };
 
-  const estadoDecimo: EstadoDecimo =
-    resultado && resultado.sorteo.hayDatos
-      ? resultado.premio > 0
-        ? "premiado"
-        : "sin-premio"
-      : "normal";
+  const estado = estadoNumero(resultado?.sorteo ?? null, resultado?.premio ?? 0);
+  const estadoDecimo: EstadoDecimo = estado === "pendiente" ? "normal" : estado;
 
   const anio = sorteo?.anioEnCurso ?? new Date().getFullYear();
 

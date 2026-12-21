@@ -110,6 +110,13 @@ export function enDirecto(sorteo: InfoSorteo | null): boolean {
   return !!sorteo && sorteo.estado === 1 && esDelAnioEnCurso(sorteo);
 }
 
+/** Un cero durante el sorteo indica ausencia provisional, no un veredicto. */
+export function estadoNumero(sorteo: InfoSorteo | null, premio: number): "pendiente" | "premiado" | "sin-premio" {
+  if (!sorteo || !esDelAnioEnCurso(sorteo) || sorteo.estado === null || sorteo.estado === 0) return "pendiente";
+  if (premio > 0) return "premiado";
+  return enDirecto(sorteo) ? "pendiente" : "sin-premio";
+}
+
 export function textoEstado(sorteo: InfoSorteo): string {
   if (!sorteo.hayDatos && sorteo.estado !== 0) {
     return `Pendiente · Resultados de ${sorteo.anioEnCurso} sin verificar`;

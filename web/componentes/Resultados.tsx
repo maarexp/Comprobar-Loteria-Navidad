@@ -1,7 +1,7 @@
 "use client";
 
 import { Clock, Info, Radio, Snowflake, Trophy } from "lucide-react";
-import { clasificarPremio, textoEstado, type InfoSorteo } from "@/logica/loteria";
+import { clasificarPremio, estadoNumero, textoEstado, type InfoSorteo } from "@/logica/loteria";
 import { cls } from "@/logica/estilo";
 import { Contador } from "./Contador";
 
@@ -13,7 +13,8 @@ export function NotaAnio({ sorteo }: { sorteo: InfoSorteo }) {
     <div className={cls("nota-anio", antiguo && "nota-anio--aviso")}>
       <Info aria-hidden="true" />
       <p>
-        {textoEstado(sorteo)}.
+        {textoEstado(sorteo)}.{" "}
+        <a href="https://www.loteriasyapuestas.es/es/navidad/comprobar">Comprobar en la lista oficial</a>.
         {antiguo && (
           <>
             {" "}
@@ -63,6 +64,19 @@ export function ResultadoUno({
   sorteo: InfoSorteo;
 }) {
   const categoria = clasificarPremio(premio);
+
+  if (estadoNumero(sorteo, premio) === "pendiente") {
+    return (
+      <div className="resultado resultado--espera">
+        <div className="resultado__icono"><Clock aria-hidden="true" /></div>
+        <h3 className="resultado__titulo">Todavía no figura entre los números premiados</h3>
+        <p className="resultado__texto">
+          El sorteo sigue en curso. El <strong className="cifra">{numero}</strong> aún puede aparecer.
+        </p>
+        <NotaAnio sorteo={sorteo} />
+      </div>
+    );
+  }
 
   if (premio <= 0) {
     return (

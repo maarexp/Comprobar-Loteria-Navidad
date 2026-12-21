@@ -175,7 +175,7 @@ export function Monitoreo({
         const premiados = resultados.filter((r) => r.premio > 0).length;
         anotar(
           "info",
-          `Comprobación #${n}: ${premiados} premiado${premiados === 1 ? "" : "s"}, ${resultados.length - premiados} sin premio (aún).`,
+          `Comprobación #${n}: ${premiados} premiado${premiados === 1 ? "" : "s"}, ${resultados.length - premiados} todavía no figuran.`,
         );
       }
     } catch (e) {
@@ -385,7 +385,7 @@ export function Monitoreo({
                       <Trophy aria-hidden="true" /> {formatearEuros(premio)}
                     </>
                   ) : (
-                    "Sin premio (aún)"
+                    "Aún no figura"
                   )}
                 </span>
               </li>

@@ -4,6 +4,8 @@ import { useState } from "react";
 import { LoaderCircle, Search } from "lucide-react";
 import {
   clasificarPremio,
+  enDirecto,
+  estadoNumero,
   formatearEuros,
   type InfoSorteo,
   type ResultadoNumero,
@@ -62,7 +64,7 @@ export function ComprobarVarios({
         const premiados = lista.filter((r) => r.premio > 0);
         if (premiados.length) {
           onCelebrar({ premios: premiados, anio: respuesta.sorteo.anio, origen: "varios" });
-        } else if (sonido) {
+        } else if (sonido && lista.length > 0 && lista.every((r) => estadoNumero(respuesta.sorteo, r.premio) === "sin-premio")) {
           sonarSinPremio();
         }
       }
@@ -131,10 +133,12 @@ export function ComprobarVarios({
                   <dt className="dato__etiqueta">Premiados</dt>
                   <dd className="dato__valor">{premiados.length}</dd>
                 </div>
-                <div className="dato">
-                  <dt className="dato__etiqueta">Sin premio</dt>
-                  <dd className="dato__valor">{comprobacion.lista.length - premiados.length}</dd>
-                </div>
+                {!enDirecto(comprobacion.sorteo) && (
+                  <div className="dato">
+                    <dt className="dato__etiqueta">Sin premio</dt>
+                    <dd className="dato__valor">{comprobacion.lista.length - premiados.length}</dd>
+                  </div>
+                )}
                 <div className={cls("dato", total > 0 && "dato--oro")}>
                   <dt className="dato__etiqueta">Total por décimo</dt>
                   <dd className="dato__valor">{formatearEuros(total)}</dd>
@@ -144,10 +148,11 @@ export function ComprobarVarios({
               <ul className="minis">
                 {comprobacion.lista.map((r, i) => {
                   const categoria = clasificarPremio(r.premio);
+                  const estado = estadoNumero(comprobacion.sorteo, r.premio);
                   return (
                     <li
                       key={r.numero}
-                      className={cls("mini", r.premio > 0 ? `mini--premiado mini--${categoria.nivel}` : "mini--nada")}
+                      className={cls("mini", estado === "premiado" ? `mini--premiado mini--${categoria.nivel}` : estado === "sin-premio" && "mini--nada")}
                       style={vars({ "--retardo": `${Math.min(i * 40, 480)}ms` })}
                     >
                       <span className="mini__numero">{r.numero}</span>
@@ -157,7 +162,7 @@ export function ComprobarVarios({
                           <span className="mini__etiqueta">{categoria.etiqueta}</span>
                         </>
                       ) : (
-                        <span className="mini__premio">Sin premio</span>
+                        <span className="mini__premio">{estado === "pendiente" ? "Aún no figura" : "Sin premio"}</span>
                       )}
                     </li>
                   );
