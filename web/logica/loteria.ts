@@ -39,6 +39,7 @@ export interface ResultadoNumero {
 export interface RespuestaResultados {
   sorteo: InfoSorteo;
   resultados: ResultadoNumero[];
+  principales?: ResultadoNumero[];
 }
 
 /* ------------------------------------------------------------------ */
@@ -216,4 +217,15 @@ export function haceCuanto(iso: string, ahora: Date = new Date()): string {
   if (horas < 48) return `hace ${horas} h`;
   const dias = Math.round(horas / 24);
   return `hace ${dias} días`;
+}
+
+export const principales = [
+  ["El Gordo", 400000, 1], ["Segundo", 125000, 1], ["Tercero", 50000, 1],
+  ["Cuartos", 20000, 2], ["Quintos", 6000, 8],
+] as const;
+
+export function extraerPrincipales(premios: Map<string, number>): ResultadoNumero[] {
+  return Array.from(premios, ([numero, premio]) => ({ numero, premio }))
+    .filter(({ premio }) => premio >= 6000)
+    .sort((a, b) => b.premio - a.premio || a.numero.localeCompare(b.numero));
 }

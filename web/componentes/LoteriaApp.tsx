@@ -8,6 +8,8 @@ import { desbloquearAudio, sonarAviso, sonarPremio } from "@/logica/sonido";
 import { lanzarConfeti } from "@/logica/celebrar";
 import { esBooleano, esListaDeNumeros, usePersistente } from "@/logica/usePersistente";
 import { vars } from "@/logica/estilo";
+import { Premios } from "./Premios";
+import type { RespuestaResultados } from "@/logica/loteria";
 import Nieve from "./decoracion/Nieve";
 import Guirnalda from "./decoracion/Guirnalda";
 import Paisaje from "./decoracion/Paisaje";
@@ -32,13 +34,24 @@ export default function LoteriaApp() {
     sonidoRef.current = sonido;
   }, [sonido]);
 
+  const [lista, setLista] = useState<RespuestaResultados | null>(null);
+  const [fallo, setFallo] = useState(false);
+  useEffect(() => {
+    if (location.hash === "#premios") setPestana("premios");
+  }, []);
+
   // Estado del sorteo al cargar y cada minuto
   useEffect(() => {
     let vigente = true;
     const cargar = () =>
       consultarResultados()
-        .then((r) => vigente && setSorteo(r.sorteo))
-        .catch(() => undefined);
+        .then((r) => {
+          if (!vigente) return;
+          setSorteo(r.sorteo);
+          setLista(r);
+          setFallo(false);
+        })
+        .catch(() => { if (vigente) setFallo(true); });
     void cargar();
     const id = window.setInterval(cargar, 60_000);
     return () => {
@@ -134,6 +147,9 @@ export default function LoteriaApp() {
                 onCelebrar={celebrar}
                 onIrADirecto={irADirecto}
               />
+            </div>
+            <div role="tabpanel" id="panel-premios" aria-labelledby="pestana-premios" hidden={pestana !== "premios"}>
+              <Premios lista={lista} fallo={fallo} />
             </div>
             {/* Siempre montado: el seguimiento continúa aunque cambies de pestaña */}
             <div

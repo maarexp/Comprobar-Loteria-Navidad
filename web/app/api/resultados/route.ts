@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { obtenerDatos } from "@/logica/fuente";
 import {
   MAX_NUMEROS,
+  extraerPrincipales,
   evaluarResultados,
   normalizarNumero,
   separarEntrada,
@@ -21,7 +22,7 @@ function error(mensaje: string, estado: number) {
 /**
  * GET /api/resultados?numeros=12345,00048
  * Devuelve el estado del sorteo y, por cada número, el premio en euros por décimo.
- * Sin `numeros` devuelve solo el estado del sorteo.
+ * Sin `numeros` devuelve el estado y los premios principales.
  */
 export async function GET(peticion: NextRequest) {
   const crudos = separarEntrada(peticion.nextUrl.searchParams.get("numeros") ?? "");
@@ -50,13 +51,14 @@ export async function GET(peticion: NextRequest) {
 
     const cuerpo: RespuestaResultados = {
       sorteo,
+      principales: numeros.length ? undefined : sorteo.hayDatos ? extraerPrincipales(datos.premios) : [],
       resultados: sorteo.hayDatos
         ? numeros.map((numero) => ({ numero, premio: datos.premios.get(numero) ?? 0 }))
         : [],
     };
 
     return NextResponse.json(cuerpo, {
-      headers: { "Cache-Control": "public, s-maxage=15, stale-while-revalidate=30" },
+      headers: { "Cache-Control": "public, s-maxage=15, must-revalidate" },
     });
   } catch {
     return error(

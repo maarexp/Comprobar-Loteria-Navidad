@@ -526,7 +526,7 @@ input {
 .pestanas {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   padding: 6px;
   border-radius: 20px;
   border: 1px solid rgba(255, 255, 255, 0.07);
@@ -538,7 +538,7 @@ input {
   top: 6px;
   bottom: 6px;
   left: 6px;
-  width: calc((100% - 12px) / 3);
+  width: calc((100% - 12px) / 4);
   border-radius: 14px;
   background: linear-gradient(180deg, var(--oro-claro), var(--oro) 55%, #d9a43a);
   box-shadow:
@@ -2298,4 +2298,25 @@ input {
   .decimo {
     transform: none;
   }
+}
+
+.premios header,.premios__fila,.premios__bolas { display:flex; align-items:center; gap:10px; justify-content:space-between }
+.premios h2,.premios h3,.premios p { margin:0 }
+.premios h2 { font-size:clamp(1.05rem,3vw,1.45rem) }
+.premios h3 { font-size:1rem }
+.premios strong,.premios__fila span { color:var(--oro-claro); white-space:nowrap }
+.premios p,.premios small { color:var(--texto-suave); font-size:.86rem }
+.premios p { margin:6px 0 12px }
+.premios p[role=alert] { color:var(--oro-claro) }
+.premios__fila { border-top:1px solid #ffffff20; padding:14px 0 }
+.premios__bolas { flex-wrap:wrap; justify-content:flex-end; gap:6px }
+.premios__bolas b { font: bold 1.18rem monospace; letter-spacing:.06em; padding:6px 10px; border-radius:8px; background:var(--papel); color:var(--tinta) }
+@media(max-width:850px) {
+  .pestana__largo { display:none }
+  .pestana__corto { display:inline }
+  .pestana { padding:0; gap:4px; min-width:0 }
+}
+@media(max-width:540px) {
+  .pestana { flex-direction:column; font-size:.78rem }
+  .premios__fila { align-items:flex-start }
 }

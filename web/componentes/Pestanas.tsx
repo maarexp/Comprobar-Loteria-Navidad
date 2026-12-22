@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, type KeyboardEvent } from "react";
-import { Layers, Radio, Ticket, type LucideIcon } from "lucide-react";
+import { Layers, Radio, Trophy, Ticket, type LucideIcon } from "lucide-react";
 import { cls, vars } from "@/logica/estilo";
 import type { Pestana } from "./tipos";
 
@@ -9,6 +9,7 @@ const PESTANAS: Array<{ id: Pestana; largo: string; corto: string; Icono: Lucide
   { id: "uno", largo: "Comprobar décimo", corto: "Uno", Icono: Ticket },
   { id: "varios", largo: "Varios décimos", corto: "Varios", Icono: Layers },
   { id: "directo", largo: "En directo", corto: "Directo", Icono: Radio },
+  { id: "premios", largo: "Premios", corto: "Premios", Icono: Trophy },
 ];
 
 export function Pestanas({
