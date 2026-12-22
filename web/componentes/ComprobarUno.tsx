@@ -1,5 +1,7 @@
 "use client";
 
+import { useTransicion } from "@/logica/actualizar";
+
 import { useRef, useState } from "react";
 import { LoaderCircle, Search } from "lucide-react";
 import { estadoNumero, normalizarNumero, type InfoSorteo } from "@/logica/loteria";
@@ -30,6 +32,9 @@ export function ComprobarUno({ sorteo, sonido, onSorteo, onCelebrar, onIrADirect
   const [valor, setValor] = useState("");
   const [foco, setFoco] = useState(false);
   const [girando, setGirando] = useState(false);
+  useTransicion("uno", () => valor, v => {
+    if (typeof v === "string" && /^\d{0,5}$/.test(v)) setValor(v);
+  }, girando);
   const [aterrizaje, setAterrizaje] = useState(0);
   const [resultado, setResultado] = useState<Resultado | null>(null);
   const [error, setError] = useState<string | null>(null);

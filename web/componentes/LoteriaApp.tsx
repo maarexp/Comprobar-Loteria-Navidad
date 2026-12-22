@@ -1,5 +1,7 @@
 "use client";
 
+import { useTransicion, recuperarSesion, vigilarVersion } from "@/logica/actualizar";
+
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Volume2, VolumeX } from "lucide-react";
 import { esNivelAlto, nivelMaximo, type InfoSorteo } from "@/logica/loteria";
@@ -36,8 +38,19 @@ export default function LoteriaApp() {
 
   const [lista, setLista] = useState<RespuestaResultados | null>(null);
   const [fallo, setFallo] = useState(false);
+  useTransicion("pestana", () => pestana, valor => {
+    if (valor === "uno" || valor === "varios" || valor === "directo" || valor === "premios") setPestana(valor);
+  }, !!celebracion);
+  useTransicion("lista", () => misNumeros, valor => {
+    if (esListaDeNumeros(valor)) setMisNumeros(valor);
+  });
   useEffect(() => {
-    if (location.hash === "#premios") setPestana("premios");
+    const iniciar = window.setTimeout(() => {
+      if (location.hash === "#premios") setPestana("premios");
+      recuperarSesion();
+    }, 0);
+    const parar = vigilarVersion();
+    return () => { window.clearTimeout(iniciar); parar?.(); };
   }, []);
 
   // Estado del sorteo al cargar y cada minuto

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Radio, Sparkles } from "lucide-react";
 import {
   enDirecto,
-  haceCuanto,
+  formatearHora,
   inicioSorteo,
   proximoSorteo,
   textoEstado,
@@ -43,9 +43,11 @@ function EstadoSorteo({
         <span className="estado__punto" aria-hidden="true" />
         {textoEstado(sorteo)}
       </p>
-      {reciente && sorteo.actualizado && (
-        <p className="estado__actualizado">Datos actualizados {haceCuanto(sorteo.actualizado)}</p>
-      )}
+      <p className="estado__actualizado">
+        Última consulta · {formatearHora(new Date(sorteo.consultado))}
+        <br />
+        Datos de la fuente · {reciente && sorteo.actualizado ? formatearHora(new Date(sorteo.actualizado)) : "sin hora reciente"}
+      </p>
       {directo && (
         <button type="button" className="boton boton--rojo" onClick={onIrADirecto}>
           <Radio aria-hidden="true" /> Seguir en directo

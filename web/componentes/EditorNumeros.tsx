@@ -1,5 +1,7 @@
 "use client";
 
+import { useTransicion } from "@/logica/actualizar";
+
 import { useEffect, useRef, useState, type ClipboardEvent, type KeyboardEvent } from "react";
 import { Plus, X } from "lucide-react";
 import { MAX_NUMEROS, normalizarNumero, separarEntrada } from "@/logica/loteria";
@@ -17,6 +19,9 @@ interface Props {
 /** Lista de décimos como fichas: se añaden con Intro, coma, espacio o pegando varios */
 export function EditorNumeros({ id, numeros, onCambiar, onEnviar, etiqueta = "Tus décimos" }: Props) {
   const [texto, setTexto] = useState("");
+  useTransicion("entrada:" + id, () => texto, v => {
+    if (typeof v === "string") setTexto(v);
+  });
   const [error, setError] = useState<string | null>(null);
   const [repetido, setRepetido] = useState<string | null>(null);
   const entradaRef = useRef<HTMLInputElement>(null);

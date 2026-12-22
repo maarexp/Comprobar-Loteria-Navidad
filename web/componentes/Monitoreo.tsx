@@ -1,5 +1,7 @@
 "use client";
 
+import { useTransicion } from "@/logica/actualizar";
+
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { Bell, CircleX, Info, LoaderCircle, Play, Square, Trophy } from "lucide-react";
 import {
@@ -91,6 +93,23 @@ export function Monitoreo({
   const encontrados = useRef(new Set<string>());
   const iteracionRef = useRef(0);
   const siguienteId = useRef(0);
+
+  useTransicion("monitor", () => ({
+    activo, intervalo, notificar, avisados: Array.from(encontrados.current),
+  }), v => {
+    if (!v || typeof v !== "object") return;
+    const dato = v as Record<string, unknown>;
+    const segundos = dato.intervalo;
+    if (typeof segundos === "number" && INTERVALOS.some(i => i.segundos === segundos)) setIntervalo(segundos);
+    if (Array.isArray(dato.avisados)) {
+      encontrados.current = new Set(dato.avisados.filter(n => typeof n === "string" && /^\d{5}$/.test(n)));
+    }
+    setNotificar(dato.notificar === true && "Notification" in window && Notification.permission === "granted");
+    if (dato.activo === true) {
+      setActivo(true);
+      onActivo(true);
+    }
+  }, comprobando);
 
   useEffect(() => {
     numerosRef.current = numeros;

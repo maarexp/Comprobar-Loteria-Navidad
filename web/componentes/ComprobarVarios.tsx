@@ -1,5 +1,7 @@
 "use client";
 
+import { useTransicion } from "@/logica/actualizar";
+
 import { useState } from "react";
 import { LoaderCircle, Search } from "lucide-react";
 import {
@@ -41,6 +43,7 @@ export function ComprobarVarios({
   onIrADirecto,
 }: Props) {
   const [cargando, setCargando] = useState(false);
+  useTransicion("varios", () => null, () => {}, cargando);
   const [comprobacion, setComprobacion] = useState<Comprobacion | null>(null);
   const [error, setError] = useState<string | null>(null);
 
