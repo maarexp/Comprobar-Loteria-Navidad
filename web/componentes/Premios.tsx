@@ -9,7 +9,7 @@ export function Premios({ lista, fallo }: { lista: RespuestaResultados | null; f
   const grupos = principales.map(([nombre, importe, plazas]) => ({
     nombre, importe, plazas,
     numeros: premios.filter(p => clasificarPremio(p.premio).etiqueta === clasificarPremio(importe).etiqueta),
-  })).sort((a,b) => Number(!!b.numeros.length) - Number(!!a.numeros.length));
+  })).sort((a, b) => b.importe - a.importe);
 
   return (
     <section className="premios" aria-label="Premios principales">
