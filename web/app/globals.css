@@ -2300,17 +2300,6 @@ input {
   }
 }
 
-.premios header,.premios__fila,.premios__bolas { display:flex; align-items:center; gap:10px; justify-content:space-between }
-.premios h2,.premios h3,.premios p { margin:0 }
-.premios h2 { font-size:clamp(1.05rem,3vw,1.45rem) }
-.premios h3 { font-size:1rem }
-.premios strong,.premios__fila span { color:var(--oro-claro); white-space:nowrap }
-.premios p,.premios small { color:var(--texto-suave); font-size:.86rem }
-.premios p { margin:6px 0 12px }
-.premios p[role=alert] { color:var(--oro-claro) }
-.premios__fila { border-top:1px solid #ffffff20; padding:14px 0 }
-.premios__bolas { flex-wrap:wrap; justify-content:flex-end; gap:6px }
-.premios__bolas b { font: bold 1.18rem monospace; letter-spacing:.06em; padding:6px 10px; border-radius:8px; background:var(--papel); color:var(--tinta) }
 @media(max-width:850px) {
   .pestana__largo { display:none }
   .pestana__corto { display:inline }
@@ -2318,5 +2307,29 @@ input {
 }
 @media(max-width:540px) {
   .pestana { flex-direction:column; font-size:.78rem }
-  .premios__fila { align-items:flex-start }
+
 }
+
+.premios .marcador,.premios h2,.premios .importes { display:flex; align-items:center; gap:8px; flex-wrap:wrap }
+.premios .marcador { justify-content:space-between }
+.premios h2,.premios h3 { margin:0; font-family:var(--fuente-titulos), Georgia, serif; font-size:1.55rem }
+.premios h2 svg,.premios .importes b { color:var(--oro-claro) }
+.premios p,.premios .importes { margin:5px 0; color:var(--texto-suave); font-size:.86rem }
+.premios p[role=alert] { color:var(--oro-claro) }
+.premios .grupo { margin:20px 0; padding:clamp(12px,2vw,20px); border:1px solid #ffffff20; border-radius:20px; background:linear-gradient(115deg,#20376a88,#040d2444) }
+.grupo h3 { font-size:1.25rem }
+.premios .marcador strong:not(:empty) { font-size:.82rem; padding:5px 11px; color:var(--oro-claro); border-radius:30px; background:#f5c45114; border:1px solid var(--borde-oro) }
+.premios .importes { justify-content:space-between; gap:3px 14px; margin:8px 0 16px }
+.premios .importes b { font-size:1.12rem }
+.coleccion { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr)); gap:14px; align-items:start }
+.coleccion .decimo { width:100%; max-width:440px; justify-self:center; grid-template-columns:32px minmax(0,1fr); transform:none; box-shadow:0 6px 12px #02061755; container-type:inline-size }
+.coleccion .decimo__matriz span { font-size:.62rem; letter-spacing:.22em }
+.coleccion .decimo__cuerpo { padding:12px; min-width:0; margin:6px 6px 6px 0 }
+.coleccion .decimo__cabecera { font-size:clamp(.55rem,3cqw,.72rem); letter-spacing:.05em; gap:2px }
+.coleccion .decimo__numero { margin:9px 0 }
+.coleccion .ranuras { gap:4px }
+.coleccion .ranura { font-size:clamp(1.2rem,10cqw,2.5rem); border-radius:6px }
+.coleccion .decimo__marca { width:74px; height:74px; bottom:8px }
+.coleccion .decimo__pie { padding-top:6px; font-size:.76rem; flex-wrap:wrap; letter-spacing:0 }
+.coleccion .decimo__pie b { font-size:1.1rem; color:var(--rojo-oscuro) }
+.por-salir { display:flex; align-items:center; justify-content:center; gap:8px; color:var(--texto-suave); border:1px dashed #bbd5ff55; border-radius:14px; font-size:.82rem; background:#02091c33; min-height:54px; height:100% }
